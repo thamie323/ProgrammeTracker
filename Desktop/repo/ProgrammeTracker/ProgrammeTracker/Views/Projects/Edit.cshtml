@@ -1,0 +1,128 @@
+﻿@model ProgrammeTracker.ViewModels.ProjectFormVM
+
+@{
+    ViewData["Title"] = "Edit Project";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-0">Edit Project</h2>
+        <div class="text-muted small">Update project details.</div>
+    </div>
+
+    <a class="btn btn-outline-secondary" asp-action="Index">Back</a>
+</div>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="row g-3">
+
+        <div class="col-md-6">
+            <label asp-for="Client" class="form-label"></label>
+            <input asp-for="Client" class="form-control" />
+            <span asp-validation-for="Client" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="ProjectTypeId" class="form-label"></label>
+            <select asp-for="ProjectTypeId" class="form-select" asp-items="ViewBag.ProjectTypeId">
+                <option value="">-- Select Project Type --</option>
+            </select>
+            <span asp-validation-for="ProjectTypeId" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="ProgrammeId" class="form-label"></label>
+            <select asp-for="ProgrammeId" class="form-select" asp-items="ViewBag.ProgrammeId">
+                <option value="">-- Select Programme --</option>
+            </select>
+            <span asp-validation-for="ProgrammeId" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="ProgrammeTypeId" class="form-label"></label>
+            <select asp-for="ProgrammeTypeId" class="form-select" asp-items="ViewBag.ProgrammeTypeId">
+                <option value="">-- Select Programme Type --</option>
+            </select>
+            <span asp-validation-for="ProgrammeTypeId" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="Learners" class="form-label"></label>
+            <input asp-for="Learners" class="form-control" type="number" min="0" />
+            <span asp-validation-for="Learners" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="Period" class="form-label"></label>
+            <input asp-for="Period" class="form-control" type="number" min="0" />
+            <span asp-validation-for="Period" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="StartDate" class="form-label"></label>
+            <input asp-for="StartDate" class="form-control" type="date" />
+            <span asp-validation-for="StartDate" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="EndDate" class="form-label"></label>
+            <input asp-for="EndDate" class="form-control" type="date" />
+            <span asp-validation-for="EndDate" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="StatusId" class="form-label"></label>
+            <select asp-for="StatusId" class="form-select" asp-items="ViewBag.StatusId">
+                <option value="">-- Select Status --</option>
+            </select>
+            <span asp-validation-for="StatusId" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="FundingId" class="form-label"></label>
+            <select asp-for="FundingId" class="form-select" asp-items="ViewBag.FundingId">
+                <option value="">-- Select Funding (Optional) --</option>
+            </select>
+            <span asp-validation-for="FundingId" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="CoordinatorId" class="form-label"></label>
+            <select asp-for="CoordinatorId" class="form-select" asp-items="ViewBag.CoordinatorId">
+                <option value="">-- Select Coordinator (Optional) --</option>
+            </select>
+            <span asp-validation-for="CoordinatorId" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="FacilitatorId" class="form-label"></label>
+            <select asp-for="FacilitatorId" class="form-select" asp-items="ViewBag.FacilitatorId">
+                <option value="">-- Select Facilitator (Optional) --</option>
+            </select>
+            <span asp-validation-for="FacilitatorId" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="WorkplacePeriod" class="form-label"></label>
+            <input asp-for="WorkplacePeriod" class="form-control" />
+            <span asp-validation-for="WorkplacePeriod" class="text-danger"></span>
+        </div>
+
+        <div class="col-12">
+            <label asp-for="Comment" class="form-label"></label>
+            <textarea asp-for="Comment" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Comment" class="text-danger"></span>
+        </div>
+
+        <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+            <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

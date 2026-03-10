@@ -1,0 +1,191 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ProgrammeTracker</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ProgrammeTracker.styles.css" asp-append-version="true" />
+
+    <style>
+        :root {
+            --pt-bg: #f6f7f9;
+            --pt-card: #ffffff;
+            --pt-text: #111827;
+            --pt-muted: #6b7280;
+            --pt-border: #e5e7eb;
+            --pt-accent: #111827; /* minimal accent: almost-black */
+        }
+
+        body {
+            background: var(--pt-bg);
+            color: var(--pt-text);
+        }
+
+        .pt-navbar {
+            background: rgba(255,255,255,0.9);
+            border-bottom: 1px solid var(--pt-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .pt-brand {
+            font-weight: 700;
+            letter-spacing: .2px;
+        }
+
+        .pt-shell {
+            max-width: 1200px;
+        }
+
+        .pt-card {
+            background: var(--pt-card);
+            border: 1px solid var(--pt-border);
+            border-radius: 16px;
+            box-shadow: 0 8px 22px rgba(17, 24, 39, 0.06);
+        }
+
+        .pt-footer {
+            border-top: 1px solid var(--pt-border);
+            color: var(--pt-muted);
+        }
+
+        .nav-link {
+            color: var(--pt-text) !important;
+            opacity: .85;
+        }
+
+            .nav-link:hover {
+                opacity: 1;
+            }
+
+        .btn-primary {
+            background: var(--pt-accent);
+            border-color: var(--pt-accent);
+        }
+
+            .btn-primary:hover {
+                filter: brightness(0.9);
+            }
+
+        .pt-userpill {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .35rem .6rem;
+            border: 1px solid var(--pt-border);
+            border-radius: 999px;
+            background: #fff;
+        }
+
+        .pt-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--pt-accent);
+            opacity: .85;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg pt-navbar">
+            <div class="container-fluid pt-shell">
+                <a class="navbar-brand pt-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    ProgrammeTracker
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ptNav"
+                        aria-controls="ptNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="ptNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="manageApps"
+                               role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Manage Applications
+                            </a>
+
+                            <ul class="dropdown-menu" aria-labelledby="manageApps">
+                                <li><a class="dropdown-item" asp-controller="Projects" asp-action="Index">Projects</a></li>
+
+                                <li><hr class="dropdown-divider" /></li>
+                                <li><h6 class="dropdown-header">Admin</h6></li>
+
+                                <li><a class="dropdown-item" asp-controller="Staff" asp-action="Index">Staff</a></li>
+                                <li><a class="dropdown-item" asp-controller="StaffRoles" asp-action="Index">Staff Roles</a></li>
+                                <li><a class="dropdown-item" asp-controller="NotificationLogs" asp-action="Index">Notification Logs</a></li>
+
+                                <li><hr class="dropdown-divider" /></li>
+                                <li><h6 class="dropdown-header">Lookups</h6></li>
+
+                                <li><a class="dropdown-item" asp-controller="ProjectTypes" asp-action="Index">Project Types</a></li>
+                                <li><a class="dropdown-item" asp-controller="Programmes" asp-action="Index">Programmes</a></li>
+                                <li><a class="dropdown-item" asp-controller="ProgrammeTypes" asp-action="Index">Programme Types</a></li>
+                                <li><a class="dropdown-item" asp-controller="Fundings" asp-action="Index">Funding</a></li>
+                                <li><a class="dropdown-item" asp-controller="Statuses" asp-action="Index">Status</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <a class="btn btn-outline-secondary btn-sm" asp-controller="Home" asp-action="Privacy">Privacy</a>
+
+                        @if (User?.Identity?.IsAuthenticated == true)
+                        {
+                            <div class="pt-userpill">
+                                <span class="pt-dot"></span>
+                                <span class="small fw-semibold">
+                                    @(User.FindFirst("FullName")?.Value ?? User.Identity?.Name ?? "User")
+                                </span>
+
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <span class="badge rounded-pill text-bg-light border">Admin</span>
+                                }
+                            </div>
+
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn-outline-secondary btn-sm" type="submit">Logout</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="btn btn-primary btn-sm" asp-controller="Account" asp-action="Login">Login</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid pt-shell my-4">
+        <div class="pt-card p-4">
+            <main role="main">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <footer class="pt-footer py-3">
+        <div class="container-fluid pt-shell d-flex justify-content-between align-items-center">
+            <span>&copy; 2026 - ProgrammeTracker</span>
+            <a class="text-decoration-none" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,39 @@
+﻿@model ProgrammeTracker.ViewModels.NotificationLogs.NotificationLogDetailsVM
+
+@{
+    ViewData["Title"] = "Notification Log Details";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-0">@ViewData["Title"]</h2>
+        <div class="text-muted small">View full log record.</div>
+    </div>
+
+    <a class="btn btn-outline-secondary" asp-action="Index">Back</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3 text-muted">Deliverable</dt>
+            <dd class="col-sm-9 fw-semibold">@Model.DeliverableTitle</dd>
+
+            <dt class="col-sm-3 text-muted">Staff</dt>
+            <dd class="col-sm-9">@(@Model.StaffName ?? "-")</dd>
+
+            <dt class="col-sm-3 text-muted">Sent At (UTC)</dt>
+            <dd class="col-sm-9">@Model.SentAt.ToString("yyyy-MM-dd HH:mm:ss")</dd>
+
+            <dt class="col-sm-3 text-muted">Status</dt>
+            <dd class="col-sm-9">@Model.Status</dd>
+
+            <dt class="col-sm-3 text-muted">Message</dt>
+            <dd class="col-sm-9">@(@Model.Message ?? "-")</dd>
+        </dl>
+
+        <div class="d-flex justify-content-end mt-3">
+            <a class="btn btn-outline-danger" asp-action="Delete" asp-route-id="@Model.Id">Delete</a>
+        </div>
+    </div>
+</div>

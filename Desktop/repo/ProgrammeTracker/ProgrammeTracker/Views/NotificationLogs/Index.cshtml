@@ -1,0 +1,59 @@
+﻿@model IEnumerable<ProgrammeTracker.ViewModels.NotificationLogs.NotificationLogListItemVM>
+
+@{
+    ViewData["Title"] = "Notification Logs";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-0">@ViewData["Title"]</h2>
+        <div class="text-muted small">Audit log of email notifications.</div>
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Deliverable</th>
+                <th>Staff</th>
+                <th>Sent At (UTC)</th>
+                <th>Status</th>
+                <th>Message</th>
+                <th class="text-end" style="width:160px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-4">No notification logs found.</td>
+                </tr>
+            }
+            else
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@item.DeliverableTitle</td>
+                        <td>@(item.StaffName ?? "-")</td>
+                        <td>@item.SentAt.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>
+                            <span class="badge rounded-pill text-bg-light border">@item.Status</span>
+                        </td>
+                        <td class="text-muted small">@((item.Message?.Length ?? 0) > 80 ? item.Message!.Substring(0, 80) + "..." : item.Message)</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@item.Id">Details</a>
+                            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

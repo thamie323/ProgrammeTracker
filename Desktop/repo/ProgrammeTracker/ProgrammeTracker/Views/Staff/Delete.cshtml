@@ -1,0 +1,32 @@
+﻿@model ProgrammeTracker.ViewModels.Staff.StaffEditVM
+@{
+    ViewData["Title"] = "Disable Staff";
+    var roles = (string?)ViewBag.Roles ?? "";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-0">@ViewData["Title"]</h2>
+        <div class="text-muted small">We disable instead of delete to preserve audit logs.</div>
+    </div>
+    <a class="btn btn-outline-secondary" asp-action="Index">Back</a>
+</div>
+
+<div class="alert alert-warning">
+    Disable <strong>@Model.Name</strong> (@Model.Email)?
+</div>
+
+<div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+        <div class="text-muted small">Roles</div>
+        <div class="fw-semibold">@roles</div>
+        <div class="text-muted small mt-3">Current status</div>
+        <div class="fw-semibold">@((Model.IsActive) ? "Active" : "Disabled")</div>
+    </div>
+</div>
+
+<form asp-action="Delete" method="post" class="d-flex justify-content-end gap-2">
+    <input type="hidden" asp-for="Id" />
+    <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+    <button class="btn btn-danger" type="submit">Yes, Disable</button>
+</form>

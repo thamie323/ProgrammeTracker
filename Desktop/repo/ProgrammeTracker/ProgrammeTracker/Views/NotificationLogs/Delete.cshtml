@@ -1,0 +1,37 @@
+﻿@model ProgrammeTracker.ViewModels.NotificationLogs.NotificationLogDetailsVM
+
+@{
+    ViewData["Title"] = "Delete Notification Log";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-0">@ViewData["Title"]</h2>
+        <div class="text-muted small">This action cannot be undone.</div>
+    </div>
+
+    <a class="btn btn-outline-secondary" asp-action="Index">Back</a>
+</div>
+
+<div class="alert alert-warning">
+    Delete this notification log for <strong>@Model.DeliverableTitle</strong>?
+</div>
+
+<div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+        <div class="small text-muted">Sent At (UTC)</div>
+        <div class="fw-semibold">@Model.SentAt.ToString("yyyy-MM-dd HH:mm:ss")</div>
+
+        <div class="small text-muted mt-3">Status</div>
+        <div class="fw-semibold">@Model.Status</div>
+
+        <div class="small text-muted mt-3">Message</div>
+        <div>@(@Model.Message ?? "-")</div>
+    </div>
+</div>
+
+<form asp-action="Delete" method="post" class="d-flex justify-content-end gap-2">
+    <input type="hidden" asp-for="Id" />
+    <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+    <button class="btn btn-danger" type="submit">Yes, Delete</button>
+</form>

@@ -1,0 +1,38 @@
+﻿@model ProgrammeTracker.ViewModels.Lookups.ProgrammeVM
+
+@{
+    ViewData["Title"] = "Add Programme";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-0">@ViewData["Title"]</h2>
+        <div class="text-muted small">Create a programme and set its default duration.</div>
+    </div>
+    <a class="btn btn-outline-secondary" asp-action="Index">Back</a>
+</div>
+
+<form asp-action="Create" method="post">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" autocomplete="off" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="Period" class="form-label"></label>
+            <input asp-for="Period" class="form-control" placeholder="e.g. 12, 6, Varies" autocomplete="off" />
+            <span asp-validation-for="Period" class="text-danger"></span>
+        </div>
+
+        <div class="col-12 d-flex justify-content-end gap-2">
+            <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+            <button class="btn btn-primary" type="submit">Save</button>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

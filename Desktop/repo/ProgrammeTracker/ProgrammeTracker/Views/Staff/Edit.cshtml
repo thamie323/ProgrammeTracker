@@ -1,0 +1,62 @@
+﻿@model ProgrammeTracker.ViewModels.Staff.StaffEditVM
+@{
+    ViewData["Title"] = "Edit Staff";
+    var roleOptions = ViewBag.RoleOptions as List<SelectListItem> ?? new();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-0">@ViewData["Title"]</h2>
+        <div class="text-muted small">Update details, roles, and optionally reset password.</div>
+    </div>
+    <a class="btn btn-outline-secondary" asp-action="Index">Back</a>
+</div>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Roles</label>
+            <select asp-for="RoleIds" asp-items="roleOptions" multiple class="form-select" size="6"></select>
+        </div>
+
+        <div class="col-md-6">
+            <label asp-for="NewTempPassword" class="form-label">Reset Password (optional)</label>
+            <input asp-for="NewTempPassword" class="form-control" placeholder="Enter new temporary password" />
+            <span asp-validation-for="NewTempPassword" class="text-danger"></span>
+            <div class="form-text">If provided, user will be forced to change password on next login.</div>
+
+            <div class="form-check mt-3">
+                <input class="form-check-input" asp-for="IsActive" />
+                <label class="form-check-label" asp-for="IsActive">Active</label>
+            </div>
+
+            <div class="form-check mt-2">
+                <input class="form-check-input" asp-for="MustChangePassword" />
+                <label class="form-check-label" asp-for="MustChangePassword">Must change password</label>
+            </div>
+        </div>
+
+        <div class="col-12 d-flex justify-content-end gap-2">
+            <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+            <button class="btn btn-primary" type="submit">Save Changes</button>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
